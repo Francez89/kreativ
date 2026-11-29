@@ -90,6 +90,13 @@ button{cursor:pointer}
 .back{background:none;border:0;font-weight:800;font-size:14px;padding:4px 0;align-self:flex-start}
 .how{font-size:14.5px}
 .how b{font-weight:800}
+.exguide-toggle{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:12px;padding:4px 0 12px;text-align:left;cursor:pointer}
+.exguide-toggle span{display:inline-block;animation:guide-nudge 1.8s ease-in-out 3}
+@keyframes guide-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.exguide-toggle[aria-expanded=true] span{animation:none;transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.exguide-toggle span{animation:none}}
+.guide-part{margin-top:10px}.guide-part b{display:block;margin-bottom:3px}
+.guide-brief{font-weight:700;font-size:14px}
 .timer{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--y);border-radius:18px;padding:12px 14px}
 .timer .t{font-family:'Unbounded';font-size:28px;font-weight:800;flex:1;font-variant-numeric:tabular-nums}
 .timer button{background:var(--y);color:var(--ink);border:0;border-radius:12px;padding:10px 14px;font-weight:800}
@@ -343,9 +350,9 @@ const EX=[
  {id:'contra',m:'syn',n:'13',t:'Противоречие вместо компромисса',st:'B16',xp:25,time:'15 минут',type:'fields',min:3,
   how:'Альтшуллер: каждое сильное изобретение — разрешённое противоречие. Не ищи середину — разведи требования.',
   f:[['Ролик должен быть…','коротким / экспертным / продающим'],['…но при этом…','глубоким / простым / не похожим на рекламу'],['Развести во времени','Первые 3 секунды так, дальше иначе'],['Развести в пространстве','Текст на экране говорит одно, голос — другое'],['Развести по условию','Для новичка так, для профи иначе']]},
- {id:'ikr',m:'syn',n:'14',t:'«Идеально, если ролик сам…»',st:'B07',xp:20,time:'10 минут',type:'fields',min:5,
-  how:'Это ИКР из ТРИЗ: нужное происходит само, без затрат. Допиши пять продолжений, потом сделай шаг назад.',
-  f:[['Идеально, если ролик сам…','объясняет без слов'],['Идеально, если ролик сам…','вызывает спор в комментариях'],['Идеально, если ролик сам…','доводит до кодового слова'],['Идеально, если ролик сам…','заставляет пересмотреть'],['Идеально, если ролик сам…',''],['Что из этого сделаю уже сегодня?',''],['Какой мой минус превращу в стиль?','Нет студии — снимаю в гараже, и гараж становится фишкой']]},
+ {id:'ikr',m:'syn',n:'14',t:'«Идеально, если ролик сам…»',st:'B07',xp:20,time:'10 минут',type:'fields',min:7,topic:'Тема или ролик, над которым работаешь',
+  how:'ИКР помогает сначала представить желаемый эффект, а затем найти способ приблизиться к нему с минимальными дополнительными ресурсами. Это не обещание результата без усилий.',
+  f:[['1. Идеально, если ролик сам…','объясняет разницу в свете без слов'],['2. Идеально, если ролик сам…','вызывает желание поделиться'],['3. Идеально, если ролик сам…','помогает зрителю узнать себя'],['4. Идеально, если ролик сам…','показывает пользу продукта без прямой рекламы'],['5. Идеально, если ролик сам…','вызывает желание пересмотреть'],['6. Выбери один результат. Как приблизишься к нему сегодня?','Покажу два кадра с разным светом рядом'],['7. Какое ограничение превратишь в преимущество?','Нет студии → снимаю в гараже и делаю его частью стиля']]},
  {id:'animal',m:'syn',n:'12',t:'Несуществующее животное',st:'A07',xp:20,time:'10 минут',type:'fields',min:7,
   how:'Разминка для воображения. Почти все взрослые придумывают «полурыбу-полуоленя» — склейку известного. Иди по шагам, по минуте на шаг.',
   f:[['Возьми живое существо','Любое'],['Увеличь или уменьши до предела','Какое оно теперь?'],['Способ передвижения',''],['Среда обитания',''],['Отдели от него питание: за него ест кто-то другой','Кто и как?'],['Переверни его отношения с людьми',''],['Название для энциклопедии','']]},
@@ -355,7 +362,7 @@ const EX=[
  {id:'deck',m:'syn',n:'17',t:'Своя креатив-колода',st:'B15',xp:25,time:'10 минут',type:'slots',
   cols:[['Тема','edit',['Как снимать на телефон','Свет дома','Первый кадр','Монтаж за 10 минут','Страх камеры']],['Приём','',['Наоборот','Противоречие','Другой герой','Смени контекст','Маленькие человечки','Что если без слов']],['Ограничение','',['Без слов','Один кадр','15 секунд','Только телефон','Одна локация','Без музыки']]],
   addPh:'Добавь тему своей ниши',
-  how:'Случайный стимул ломает привычный ход мыслей. Брайан Эно годами пользовался колодой карточек-подсказок в студии. Добавь темы своей ниши, тяни по карте из каждой стопки — это задание на ролик.'},
+  how:'Случайный стимул ломает привычный ход мыслей. Брайан Эно годами пользовался колодой карточек-подсказок в студии. Добавь темы своей ниши, тяни по карте из каждой стопки. Выбери результат: идея, сценарий или съёмка. Снимать прямо сейчас необязательно.'},
  {id:'dogma',m:'syn',n:'18',t:'Мини-«Догма»',st:'C01',xp:30,time:'неделя',type:'dogma',
   how:'Когда очевидные решения запрещены, приходится придумывать. Рубин приводит в пример «Догму 95» фон Триера и роман Перека без буквы «е». Выбери три правила и неделю снимай только по ним. Потом оставь то, что сработало.'},
  {id:'muza',m:'syn',n:'16',t:'МУЗа: ещё большая нелепость',st:'A11',xp:30,time:'15 минут',type:'slots',
@@ -387,6 +394,7 @@ const EX=[
   how:'Энергия для креатива берётся из сна, движения и отношений. Запланируй на неделю две тренировки и два события с близкими. Намаконов наблюдал, что после нагрузки идей больше, — это его наблюдение, проверь на себе: сделай «скрепку» до и после зарядки.',
   f:[['Тренировка 1','Когда и что'],['Тренировка 2',''],['Событие с близкими 1',''],['Событие с близкими 2','']]}
 ];
+const GUIDES={"bank":["Замечать идеи в обычной жизни.","Запиши три зацепки за день, по одной в поле. Не оценивай.","Фраза «нет времени» → хук про быстрый монтаж.","Три зацепки."],"senses":["Тренировать наблюдательность.","Выбери категорию и запиши десять деталей вокруг.","Скрип двери, гул трамвая, шорох пакета.","Десять наблюдений."],"socks":["Ломать привычные шаблоны.","Назови привычку в контенте, предложи три замены и выбери бытовой эксперимент.","Вместо приветствия — вопрос, действие или крупный план.","Три альтернативы."],"great":["Понимать, почему сильные работы удерживают внимание.","Выбери чужую работу, ответь на вопросы и выдели приём для себя.","Разбитая чашка в первом кадре вызывает вопрос: что случилось?","Один применимый приём."],"alarm":["Найти условия для появления идей.","Выбери место и задачу. Проведи там время без ленты, запиши мысли.","В кафе придумал три начала ролика о страхе камеры.","Место, задача, заметки."],"circle":["Переносить решения между профессиями.","Поговори с человеком другой профессии, узнай его способ решения задачи и перенеси в контент.","Повар готовит ингредиенты заранее → заранее собираю реквизит.","Один перенесённый приём."],"clip":["Развивать беглость мышления.","Запусти таймер и перечисляй необычные применения скрепки. Стремись к 30.","Крючок, держатель записки, мини-антенна.","Список вариантов."],"quota":["Выходить за пределы очевидных идей.","Введи тему, запусти таймер, запиши 20 разных хуков или подач. Оцени после.","Тема света: «Одна лампа против трёх».","20 вариантов."],"cliche":["Избегать шаблонных образов.","Опиши весну десятью способами без запрещённых слов. Затем примени приём к своей теме.","Весна — первые открытые окна в автобусе.","Десять образов."],"what":["Менять угол зрения.","Введи тему и ответь на каждый вопрос отдельной идеей.","Страх камеры без слов: герой прячется за предметами.","Пять подач."],"lynch":["Развивать фрагмент в историю.","Выбери образ, звук или фразу. Ответь на вопросы о месте, герое, событиях и звуке.","Будильник → герой просыпается в студии, где всё готово.","Заготовка истории."],"contra":["Разрешать конфликт требований.","Запиши два противоположных требования и попробуй разделить их по времени, месту или условию.","Короткий, но глубокий ролик: тезис в начале, детали в продолжении.","Способ разрешить конфликт."],"ikr":["Искать простые решения через идеальный результат. ИКР — идеальный конечный результат, приём ТРИЗ (теории решения изобретательских задач).","Выбери тему. Напиши пять разных желаемых эффектов ролика. Выбери один и придумай, как приблизиться к нему сегодня. Затем преврати ограничение в преимущество.","Ролик сам объясняет свет без слов → показываю два кадра рядом. Нет лампы → естественный свет становится стилем.","Пять желаний, одно действие, одно полезное ограничение."],"animal":["Развивать воображение.","Выбери животное, измени его размер, движение, среду, питание и отношения с людьми. Дай название.","Карманный слон питается снами и предупреждает о дожде.","Новое существо."],"people":["Находить причины потери внимания.","Выбери ролик, укажи предполагаемый момент ухода зрителя, объясни причину и предложи изменение.","На пятой секунде повторяю вступление → показываю результат.","Одна правка удержания."],"deck":["Соединять несвязанные элементы.","Добавь тему, вытяни три карты, выбери идею, сценарий или съёмку и запиши результат.","Страх камеры + наоборот + без слов → камера прячется от человека.","Идея, сценарий или ролик."],"dogma":["Использовать ограничения для творчества.","Выбери три правила, снимай по ним неделю, запиши результат и вывод.","Один кадр, без музыки, естественный свет → портреты у окна.","Три правила и вывод."],"muza":["Нестандартно применять ресурсы.","Добавь ресурс, прокрути барабан и соедини ограничение, ресурс и этап ролика. Выбери формат результата.","Без бюджета + чайник + хук → пар открывает кадр с вопросом.","Идея, сценарий или ролик."],"triz":["Практиковать приёмы решения творческих задач.","Прочитай ситуацию, выбери ответ и изучи объяснение.","Если требования конфликтуют, попробуй разделить их по времени.","Пять ответов с объяснениями."],"coin":["Замечать собственные предпочтения.","Запиши две идеи, подбрось монету, отметь свою реакцию.","Выпала А, но я расстроился → мне ближе Б.","Выбранная идея."],"edit":["Выделять главную мысль.","Вставь сценарий, сократи до 60, 30 и 15 секунд, затем отметь, что необходимо вернуть.","Вместо вступления: «Повернись к окну — сравни свет».","Короткий сценарий."],"hats":["Оценивать идею с разных сторон.","Введи идею, ответь последовательно на семь вопросов, разделяя эмоции, критику и решения.","Без слов: плюс — визуально понятно, минус — неясен призыв, решение — финальный текст.","Разбор и следующий шаг."],"rate":["Развивать критерий качества.","Выбери пять чужих роликов, оцени каждый по шкале и объясни балл.","7 баллов: захотелось повторить показанный приём.","Пять оценок."],"silence":["Тренировать внимание без постоянных стимулов.","Выбери время, запусти таймер, отложи телефон и спокойно наблюдай мысли.","Появилась мысль о работе — заметил и отпустил.","Время без отвлечений."],"stop":["Отделять проблему от суеты.","Запусти пять минут, сформулируй проблему, конфликт требований и наблюдение.","Хочу снять быстро, но долго выставляю свет → нужен постоянный угол.","Чёткая задача."],"shore":["Менять перспективу.","Запиши задачу, переключись на прогулку без контента, вернись и запиши мысли.","Не получается хук → после прогулки придумал начать с ошибки.","Заметки после переключения."],"body":["Проверять связь режима и продуктивности.","Запланируй два занятия движением и две активности с близкими.","Вторник — прогулка, четверг — зал; пятница — ужин с другом, воскресенье — встреча.","Четыре пункта плана."]};
 const EXM={};EX.forEach(e=>EXM[e.id]=e);
 
 /* ---------- telegram ---------- */
@@ -486,14 +494,20 @@ function openMus(k){curMus=k;const m=MUS[k],x=S.xp[k];
 
 /* ---------- exercise engine ---------- */
 let EXC=null,timers=[];
-function stopTimers(){timers.forEach(clearInterval);timers=[]}
+let timerCleanup=[];
+function stopTimers(){timers.forEach(clearInterval);timers=[];timerCleanup.splice(0).forEach(fn=>fn())}
 let leaveArm=0;
 $('exBack').onclick=()=>{if(EXC&&EXC.dirty&&Date.now()-leaveArm>2500){leaveArm=Date.now();toast('Нажми ещё раз — ответы не сохранятся');return}leaveArm=0;go(EXC&&EXC.from==='mus'?'mus-'+EXC.e.m:'home')};
 function openEx(id){
  const e=EXM[id];EXC={e,dirty:false,from:cur};
  $('exK').textContent=MUS[e.m].name+' · № '+e.n+' · '+e.time;$('exT').textContent=e.t;$('exS').innerHTML='';$('exI').src='s/'+e.st+'.webp';
  const B=$('exBody');B.innerHTML='';
- const how=document.createElement('div');how.className='card how';how.innerHTML=e.how;B.appendChild(how);
+ const g=GUIDES[e.id];
+ const toggle=el('<button type="button" class="exguide-toggle" aria-expanded="false" aria-controls="exercise-guide">В чём суть? <span>↓</span></button>');$('exS').appendChild(toggle);
+ const how=el('<div class="card how" id="exercise-guide" hidden style="display:none"></div>');
+ const brief=el('<div class="card guide-brief">'+esc(g[1])+'</div>');B.appendChild(brief);B.appendChild(how);
+ how.innerHTML=['Зачем это нужно','Как выполнять','Пример выполнения','Что должно получиться'].map((label,i)=>'<div class="guide-part"><b>'+label+'</b>'+esc(g[i])+'</div>').join('')+'<div class="guide-part"><b>О методике</b>'+e.how+'</div>';
+ toggle.onclick=()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));how.hidden=!open;how.style.display=open?'block':'none';if(open)how.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})};
  ({list:exList,fields:exFields,quiz:exQuiz,slots:exSlots,dogma:exDogma,coin:exCoin,edit:exEdit,rate:exRate,silence:exSilence})[e.type](e,B);
  go('ex');
 }
@@ -536,9 +550,9 @@ function exList(e,B){
 function exFields(e,B){
  const topic=topicField(e,B);
  if(e.timer)B.appendChild(mkTimer(e.timer));
- const ins=[];e.f.forEach((f,i)=>{const w=el('<div class="fld"><label>'+esc(f[0])+'</label>'+(f[1]?'<div class="h">'+esc(f[1])+'</div>':'')+'<textarea rows="2"></textarea></div>');B.appendChild(w);const t=w.querySelector('textarea');t.oninput=()=>{EXC.dirty=true;upd()};ins.push(t)});
+ const ins=[];e.f.forEach((f,i)=>{const w=el('<div class="fld"><label>'+esc(f[0])+'</label>'+(f[1]?'<div class="h">'+(e.id==='ikr'?'Пример (не ответ): ':'Подсказка: ')+esc(f[1])+'</div>':'')+'<textarea rows="2" placeholder="Твой ответ…"></textarea></div>');B.appendChild(w);const t=w.querySelector('textarea');t.oninput=()=>{EXC.dirty=true;upd()};ins.push(t)});
  const fin=finishBtn(B);
- const upd=()=>{const n=ins.filter(t=>t.value.trim()).length;fin.disabled=n<Math.min(e.min,ins.length);fin.textContent=fin.disabled?'Заполни ещё '+(Math.min(e.min,ins.length)-n):'Готово'};upd();
+ const upd=()=>{const n=ins.filter(t=>t.value.trim()).length;fin.disabled=n<Math.min(e.min,ins.length)||(e.id==='ikr'&&!topic.value.trim());fin.textContent=e.id==='ikr'&&!topic.value.trim()?'Укажи тему':fin.disabled?'Заполни ещё '+(Math.min(e.min,ins.length)-n):'Готово'};if(e.id==='ikr')topic.addEventListener('input',upd);upd();
  fin.onclick=()=>{const tp=topic?topic.value.trim():'';
   if(e.bank)ins.forEach((t,i)=>{const v=t.value.trim();if(v)S.ideas.unshift({t:(tp?tp+' · ':'')+e.f[i][0]+' '+v,s:e.t,d:today(),star:false})});
   complete(e,{a:ins.map(t=>t.value)},e.bank?'Ответы сохранены в банк идей.':'')};
@@ -561,13 +575,17 @@ function exSlots(e,B){
   if(ed){const a=el('<div class="adder"><input placeholder="'+esc(e.addPh||'Добавь своё')+'"><button>+</button></div>');lists.appendChild(a);const mi=a.querySelector('input');const add=()=>{const v=mi.value.trim();if(v){ed.items.unshift(v);drawC()}};a.querySelector('button').onclick=add;mi.onkeydown=ev=>{if(ev.key==='Enter')add()}}};drawC();
  const sl=el('<div class="slots">'+cols.map(c=>'<div class="slot"><div class="k">'+esc(c.name)+'</div><b>?</b></div>').join('')+'</div>');B.appendChild(sl);
  const spin=el('<button class="btn">'+(e.id==='deck'?'🃏 Тянуть карты':'🎰 Крутить')+'</button>');B.appendChild(spin);
- const w=el('<div class="fld"><label>Ролик из этой тройки</label><textarea rows="3" placeholder="'+(e.id==='muza'?'Чем нелепее, тем лучше':'Что снимешь?')+'"></textarea></div>');B.appendChild(w);const ta=w.querySelector('textarea');
+ const modes=el('<div class="card"><div class="k">Что делаем с этой комбинацией?</div><div class="seg" style="margin-top:8px"><button class="on">Идея</button><button>Сценарий</button><button>Съёмка</button></div><p class="muted" style="margin-top:8px"></p></div>');B.appendChild(modes);
+ const w=el('<div class="fld"><label></label><textarea rows="4"></textarea></div>');B.appendChild(w);const ta=w.querySelector('textarea');
+ const formats=[['Идея','Опиши концепцию в 1–3 предложениях','Что получится, если соединить эти три карты?'],['Сценарий','Напиши короткий сценарий','Хук → развитие → финал. Используй все три карты.'],['Съёмка','Придумай и сними короткий ролик','Опиши кадры, затем сними. Запиши, что получилось.']];let mode=0;
+ const drawMode=()=>{const f=formats[mode];modes.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===mode));modes.querySelector('p').textContent=f[1];w.querySelector('label').textContent=f[0]+' из этой тройки';ta.placeholder=f[2]};
+ modes.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{mode=i;drawMode()});ta.oninput=()=>EXC.dirty=true;drawMode();
  const sv=el('<button class="btn sm light">Сохранить идею и ещё раз</button>');B.appendChild(sv);
  const box=el('<div class="items"></div>');B.appendChild(box);
  const fin=finishBtn(B);fin.disabled=true;let saved=[],trip=null;
- spin.onclick=()=>{const ss=sl.querySelectorAll('.slot');ss.forEach(s=>s.classList.add('spin'));let k=0;const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const iv=setInterval(()=>{ss.forEach((s,i)=>s.querySelector('b').textContent=pick(cols[i].items));if(++k>12){clearInterval(iv);ss.forEach(s=>s.classList.remove('spin'));trip=[...ss].map(s=>s.querySelector('b').textContent);buzz()}},80)};
- sv.onclick=()=>{const v=ta.value.trim();if(!v||!trip){toast(trip?'Напиши идею':'Сначала '+(e.id==='deck'?'вытяни карты':'покрути барабан'));return}saved.push(trip.join(' + ')+' → '+v);ta.value='';EXC.dirty=true;
+ spin.onclick=()=>{trip=null;spin.disabled=true;const ss=sl.querySelectorAll('.slot');ss.forEach(s=>s.classList.add('spin'));let k=0;const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const iv=setInterval(()=>{ss.forEach((s,i)=>s.querySelector('b').textContent=pick(cols[i].items));if(++k>12){clearInterval(iv);ss.forEach(s=>s.classList.remove('spin'));trip=[...ss].map(s=>s.querySelector('b').textContent);spin.disabled=false;buzz()}},80);timers.push(iv)};
+ sv.onclick=()=>{const v=ta.value.trim();if(!v||!trip){toast(trip?'Напиши идею':'Сначала '+(e.id==='deck'?'вытяни карты':'покрути барабан'));return}saved.push(formats[mode][0]+': '+trip.join(' + ')+' → '+v);ta.value='';EXC.dirty=true;
   box.innerHTML=saved.map((s,i)=>'<div class="item"><b>'+(i+1)+'</b><span>'+esc(s)+'</span></div>').join('');fin.disabled=false;spin.click()};
  fin.onclick=()=>{saved.forEach(x=>S.ideas.unshift({t:x,s:e.t,d:today(),star:false}));complete(e,{n:saved.length},'Идеи сохранены в банк.')};
 }
@@ -614,16 +632,36 @@ function exRate(e,B){
  fin.onclick=()=>{const avg=(rows.reduce((a,r)=>a+r.v,0)/5).toFixed(1);complete(e,{avg},'Средний балл чужих роликов: '+avg+'. Ищи, что общего у тех, что на 7+.')};
 }
 function exSilence(e,B){
- const seg=el('<div class="seg"><button class="on">10 мин</button><button>20 мин</button><button>30 мин</button></div>');B.appendChild(seg);let min=10;
- seg.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(run)return;seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');min=[10,20,30][i];left=min*60;draw()});
- const c=el('<div class="breathe">Нажми старт<br>и положи телефон</div>');B.appendChild(c);
- const t=el('<div class="timer"><span class="t"></span><button>Старт</button></div>');B.appendChild(t);
+ const key='cm_silence_timer_v2';
+ const seg=el('<div class="seg"><button class="on">10 мин</button><button>20 мин</button><button>30 мин</button></div>');B.appendChild(seg);
+ const c=el('<button type="button" class="breathe" style="cursor:pointer;color:var(--ink);font:800 15px Unbounded,sans-serif">Начать тренировку</button>');B.appendChild(c);
+ const t=el('<div class="timer"><span class="t" role="timer"></span><button>Старт</button></div>');B.appendChild(t);
+ const hint=el('<p class="muted" style="text-align:center">Можно заблокировать экран. Время продолжит отсчитываться. Звук в фоне зависит от телефона; для гарантированного сигнала поставь системный таймер.</p>');B.appendChild(hint);
+ const reset=el('<button class="btn sm light">Сбросить таймер</button>');B.appendChild(reset);
  const fin=finishBtn(B,'Завершить');fin.disabled=true;
- let left=600,run=false,iv=null,spent=0;const draw=()=>t.querySelector('.t').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');draw();
- t.querySelector('button').onclick=()=>{if(run){clearInterval(iv);run=false;c.classList.remove('go');t.querySelector('button').textContent='Дальше';return}
-  run=true;EXC.dirty=true;c.classList.add('go');c.innerHTML='Вдох…<br>выдох…';t.querySelector('button').textContent='Пауза';
-  iv=setInterval(()=>{left--;spent++;draw();if(spent>=300)fin.disabled=false;if(left<=0){clearInterval(iv);run=false;c.classList.remove('go');c.textContent='Готово';if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(e){};fin.disabled=false;fin.click()}},1000);timers.push(iv)};
- fin.onclick=()=>{clearInterval(iv);const m=Math.max(1,Math.round(spent/60));e.xpBonus=m>=30?20:m>=20?10:0;complete(e,{m},'Тишина: '+m+' мин.'+(m>=20?' Бонус за длинную тишину!':' Завтра попробуй на 5 минут дольше.'))};
+ let min=10,left=600000,deadline=0,iv=null,finished=false,audio=null;
+ try{const p=JSON.parse(localStorage.getItem(key));if(p&&[10,20,30].includes(p.min)&&Number.isFinite(p.left)&&p.left>=0&&p.left<=p.min*60000&&Number.isFinite(p.deadline)&&p.deadline>=0){min=p.min;left=p.left;deadline=p.deadline}}catch(_){}
+ const persist=()=>{try{localStorage.setItem(key,JSON.stringify({min,left,deadline}))}catch(_){}};
+ const clear=()=>{try{localStorage.removeItem(key)}catch(_){}};
+ const remaining=()=>deadline?Math.max(0,deadline-Date.now()):left;
+ const spent=()=>min*60000-remaining();
+ const btn=t.querySelector('button');
+ const unlock=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(A){audio=audio||new A();audio.resume().catch(()=>{})}}catch(_){}};
+ const signal=()=>{try{if(audio&&audio.state==='running'){for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.35;o.frequency.value=740;g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+.23);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.24)}}}catch(_){};buzz('ok');try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(_){}};
+ const draw=()=>{const n=Math.ceil(remaining()/1000),active=!!deadline; t.querySelector('.t').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');seg.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',[10,20,30][i]===min);b.disabled=active||spent()>0});c.classList.toggle('go',active);c.innerHTML=active?'Отложи телефон<br>Вдох… выдох…':n===0?'Время вышло':spent()>0?'Продолжить':'Начать тренировку';btn.textContent=active?'Пауза':n===0?'Готово':spent()>0?'Продолжить':'Старт';fin.disabled=spent()<300000;reset.disabled=!active&&spent()===0};
+ const halt=()=>{clearInterval(iv);iv=null};
+ const finish=()=>{if(finished||spent()<300000)return;finished=true;const m=Math.max(1,Math.floor(spent()/60000));halt();clear();deadline=0;e.xpBonus=m>=30?20:m>=20?10:0;complete(e,{m},'Тишина: '+m+' мин.'+(m>=20?' Бонус за длинную тишину!':' Завтра попробуй на 5 минут дольше.'))};
+ const tick=()=>{if(finished)return;if(deadline&&remaining()===0){left=0;deadline=0;halt();persist();draw();signal();if(!document.hidden)finish();return}draw();if(!deadline&&left===0&&!document.hidden)finish()};
+ const arm=()=>{halt();iv=setInterval(tick,250)};
+ const toggle=()=>{if(finished)return;unlock();if(deadline){left=remaining();deadline=0;halt()}else if(left>0){deadline=Date.now()+left;EXC.dirty=true;arm()}else{finish();return}persist();tick()};
+ c.onclick=()=>{if(!deadline)toggle()};btn.onclick=toggle;
+ seg.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(deadline||spent()>0)return;min=[10,20,30][i];left=min*60000;persist();draw()});
+ reset.onclick=()=>{halt();deadline=0;left=min*60000;clear();draw();EXC.dirty=false};
+ fin.onclick=finish;
+ const wake=()=>tick();
+ // go('ex') runs stopTimers immediately after rendering; register only after navigation.
+ queueMicrotask(()=>{if(cur!=='ex'||EXC?.e!==e||!B.contains(c))return;document.addEventListener('visibilitychange',wake);window.addEventListener('pageshow',wake);window.addEventListener('focus',wake);timerCleanup.push(()=>{halt();document.removeEventListener('visibilitychange',wake);window.removeEventListener('pageshow',wake);window.removeEventListener('focus',wake);if(audio)audio.close().catch(()=>{})});if(deadline)arm();tick()});
+ draw();
 }
 
 /* ---------- complete ---------- */
