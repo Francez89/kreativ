@@ -355,7 +355,7 @@ const EX=[
  {id:'deck',m:'syn',n:'17',t:'Своя креатив-колода',st:'B15',xp:25,time:'10 минут',type:'slots',
   cols:[['Тема','edit',['Как снимать на телефон','Свет дома','Первый кадр','Монтаж за 10 минут','Страх камеры']],['Приём','',['Наоборот','Противоречие','Другой герой','Смени контекст','Маленькие человечки','Что если без слов']],['Ограничение','',['Без слов','Один кадр','15 секунд','Только телефон','Одна локация','Без музыки']]],
   addPh:'Добавь тему своей ниши',
-  how:'Случайный стимул ломает привычный ход мыслей. Брайан Эно годами пользовался колодой карточек-подсказок в студии. Добавь темы своей ниши, тяни по карте из каждой стопки — это задание на ролик.'},
+  how:'Случайный стимул ломает привычный ход мыслей. Брайан Эно годами пользовался колодой карточек-подсказок в студии. Добавь темы своей ниши, тяни по карте из каждой стопки. Выбери результат: идея, сценарий или съёмка. Снимать прямо сейчас необязательно.'},
  {id:'dogma',m:'syn',n:'18',t:'Мини-«Догма»',st:'C01',xp:30,time:'неделя',type:'dogma',
   how:'Когда очевидные решения запрещены, приходится придумывать. Рубин приводит в пример «Догму 95» фон Триера и роман Перека без буквы «е». Выбери три правила и неделю снимай только по ним. Потом оставь то, что сработало.'},
  {id:'muza',m:'syn',n:'16',t:'МУЗа: ещё большая нелепость',st:'A11',xp:30,time:'15 минут',type:'slots',
@@ -486,7 +486,8 @@ function openMus(k){curMus=k;const m=MUS[k],x=S.xp[k];
 
 /* ---------- exercise engine ---------- */
 let EXC=null,timers=[];
-function stopTimers(){timers.forEach(clearInterval);timers=[]}
+let timerCleanup=[];
+function stopTimers(){timers.forEach(clearInterval);timers=[];timerCleanup.splice(0).forEach(fn=>fn())}
 let leaveArm=0;
 $('exBack').onclick=()=>{if(EXC&&EXC.dirty&&Date.now()-leaveArm>2500){leaveArm=Date.now();toast('Нажми ещё раз — ответы не сохранятся');return}leaveArm=0;go(EXC&&EXC.from==='mus'?'mus-'+EXC.e.m:'home')};
 function openEx(id){
@@ -561,13 +562,17 @@ function exSlots(e,B){
   if(ed){const a=el('<div class="adder"><input placeholder="'+esc(e.addPh||'Добавь своё')+'"><button>+</button></div>');lists.appendChild(a);const mi=a.querySelector('input');const add=()=>{const v=mi.value.trim();if(v){ed.items.unshift(v);drawC()}};a.querySelector('button').onclick=add;mi.onkeydown=ev=>{if(ev.key==='Enter')add()}}};drawC();
  const sl=el('<div class="slots">'+cols.map(c=>'<div class="slot"><div class="k">'+esc(c.name)+'</div><b>?</b></div>').join('')+'</div>');B.appendChild(sl);
  const spin=el('<button class="btn">'+(e.id==='deck'?'🃏 Тянуть карты':'🎰 Крутить')+'</button>');B.appendChild(spin);
- const w=el('<div class="fld"><label>Ролик из этой тройки</label><textarea rows="3" placeholder="'+(e.id==='muza'?'Чем нелепее, тем лучше':'Что снимешь?')+'"></textarea></div>');B.appendChild(w);const ta=w.querySelector('textarea');
+ const modes=el('<div class="card"><div class="k">Что делаем с этой комбинацией?</div><div class="seg" style="margin-top:8px"><button class="on">Идея</button><button>Сценарий</button><button>Съёмка</button></div><p class="muted" style="margin-top:8px"></p></div>');B.appendChild(modes);
+ const w=el('<div class="fld"><label></label><textarea rows="4"></textarea></div>');B.appendChild(w);const ta=w.querySelector('textarea');
+ const formats=[['Идея','Опиши концепцию в 1–3 предложениях','Что получится, если соединить эти три карты?'],['Сценарий','Напиши короткий сценарий','Хук → развитие → финал. Используй все три карты.'],['Съёмка','Придумай и сними короткий ролик','Опиши кадры, затем сними. Запиши, что получилось.']];let mode=0;
+ const drawMode=()=>{const f=formats[mode];modes.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===mode));modes.querySelector('p').textContent=f[1];w.querySelector('label').textContent=f[0]+' из этой тройки';ta.placeholder=f[2]};
+ modes.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{mode=i;drawMode()});ta.oninput=()=>EXC.dirty=true;drawMode();
  const sv=el('<button class="btn sm light">Сохранить идею и ещё раз</button>');B.appendChild(sv);
  const box=el('<div class="items"></div>');B.appendChild(box);
  const fin=finishBtn(B);fin.disabled=true;let saved=[],trip=null;
- spin.onclick=()=>{const ss=sl.querySelectorAll('.slot');ss.forEach(s=>s.classList.add('spin'));let k=0;const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const iv=setInterval(()=>{ss.forEach((s,i)=>s.querySelector('b').textContent=pick(cols[i].items));if(++k>12){clearInterval(iv);ss.forEach(s=>s.classList.remove('spin'));trip=[...ss].map(s=>s.querySelector('b').textContent);buzz()}},80)};
- sv.onclick=()=>{const v=ta.value.trim();if(!v||!trip){toast(trip?'Напиши идею':'Сначала '+(e.id==='deck'?'вытяни карты':'покрути барабан'));return}saved.push(trip.join(' + ')+' → '+v);ta.value='';EXC.dirty=true;
+ spin.onclick=()=>{trip=null;spin.disabled=true;const ss=sl.querySelectorAll('.slot');ss.forEach(s=>s.classList.add('spin'));let k=0;const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const iv=setInterval(()=>{ss.forEach((s,i)=>s.querySelector('b').textContent=pick(cols[i].items));if(++k>12){clearInterval(iv);ss.forEach(s=>s.classList.remove('spin'));trip=[...ss].map(s=>s.querySelector('b').textContent);spin.disabled=false;buzz()}},80);timers.push(iv)};
+ sv.onclick=()=>{const v=ta.value.trim();if(!v||!trip){toast(trip?'Напиши идею':'Сначала '+(e.id==='deck'?'вытяни карты':'покрути барабан'));return}saved.push(formats[mode][0]+': '+trip.join(' + ')+' → '+v);ta.value='';EXC.dirty=true;
   box.innerHTML=saved.map((s,i)=>'<div class="item"><b>'+(i+1)+'</b><span>'+esc(s)+'</span></div>').join('');fin.disabled=false;spin.click()};
  fin.onclick=()=>{saved.forEach(x=>S.ideas.unshift({t:x,s:e.t,d:today(),star:false}));complete(e,{n:saved.length},'Идеи сохранены в банк.')};
 }
@@ -614,16 +619,36 @@ function exRate(e,B){
  fin.onclick=()=>{const avg=(rows.reduce((a,r)=>a+r.v,0)/5).toFixed(1);complete(e,{avg},'Средний балл чужих роликов: '+avg+'. Ищи, что общего у тех, что на 7+.')};
 }
 function exSilence(e,B){
- const seg=el('<div class="seg"><button class="on">10 мин</button><button>20 мин</button><button>30 мин</button></div>');B.appendChild(seg);let min=10;
- seg.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(run)return;seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');min=[10,20,30][i];left=min*60;draw()});
- const c=el('<div class="breathe">Нажми старт<br>и положи телефон</div>');B.appendChild(c);
- const t=el('<div class="timer"><span class="t"></span><button>Старт</button></div>');B.appendChild(t);
+ const key='cm_silence_timer_v2';
+ const seg=el('<div class="seg"><button class="on">10 мин</button><button>20 мин</button><button>30 мин</button></div>');B.appendChild(seg);
+ const c=el('<button type="button" class="breathe" style="cursor:pointer;color:var(--ink);font:800 15px Unbounded,sans-serif">Начать тренировку</button>');B.appendChild(c);
+ const t=el('<div class="timer"><span class="t" role="timer"></span><button>Старт</button></div>');B.appendChild(t);
+ const hint=el('<p class="muted" style="text-align:center">Можно заблокировать экран. Время продолжит отсчитываться. Звук в фоне зависит от телефона; для гарантированного сигнала поставь системный таймер.</p>');B.appendChild(hint);
+ const reset=el('<button class="btn sm light">Сбросить таймер</button>');B.appendChild(reset);
  const fin=finishBtn(B,'Завершить');fin.disabled=true;
- let left=600,run=false,iv=null,spent=0;const draw=()=>t.querySelector('.t').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');draw();
- t.querySelector('button').onclick=()=>{if(run){clearInterval(iv);run=false;c.classList.remove('go');t.querySelector('button').textContent='Дальше';return}
-  run=true;EXC.dirty=true;c.classList.add('go');c.innerHTML='Вдох…<br>выдох…';t.querySelector('button').textContent='Пауза';
-  iv=setInterval(()=>{left--;spent++;draw();if(spent>=300)fin.disabled=false;if(left<=0){clearInterval(iv);run=false;c.classList.remove('go');c.textContent='Готово';if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(e){};fin.disabled=false;fin.click()}},1000);timers.push(iv)};
- fin.onclick=()=>{clearInterval(iv);const m=Math.max(1,Math.round(spent/60));e.xpBonus=m>=30?20:m>=20?10:0;complete(e,{m},'Тишина: '+m+' мин.'+(m>=20?' Бонус за длинную тишину!':' Завтра попробуй на 5 минут дольше.'))};
+ let min=10,left=600000,deadline=0,iv=null,finished=false,audio=null;
+ try{const p=JSON.parse(localStorage.getItem(key));if(p&&[10,20,30].includes(p.min)&&Number.isFinite(p.left)&&p.left>=0&&p.left<=p.min*60000&&Number.isFinite(p.deadline)&&p.deadline>=0){min=p.min;left=p.left;deadline=p.deadline}}catch(_){}
+ const persist=()=>{try{localStorage.setItem(key,JSON.stringify({min,left,deadline}))}catch(_){}};
+ const clear=()=>{try{localStorage.removeItem(key)}catch(_){}};
+ const remaining=()=>deadline?Math.max(0,deadline-Date.now()):left;
+ const spent=()=>min*60000-remaining();
+ const btn=t.querySelector('button');
+ const unlock=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(A){audio=audio||new A();audio.resume().catch(()=>{})}}catch(_){}};
+ const signal=()=>{try{if(audio&&audio.state==='running'){for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.35;o.frequency.value=740;g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+.23);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.24)}}}catch(_){};buzz('ok');try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(_){}};
+ const draw=()=>{const n=Math.ceil(remaining()/1000),active=!!deadline; t.querySelector('.t').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');seg.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',[10,20,30][i]===min);b.disabled=active||spent()>0});c.classList.toggle('go',active);c.innerHTML=active?'Отложи телефон<br>Вдох… выдох…':n===0?'Время вышло':spent()>0?'Продолжить':'Начать тренировку';btn.textContent=active?'Пауза':n===0?'Готово':spent()>0?'Продолжить':'Старт';fin.disabled=spent()<300000;reset.disabled=!active&&spent()===0};
+ const halt=()=>{clearInterval(iv);iv=null};
+ const finish=()=>{if(finished||spent()<300000)return;finished=true;const m=Math.max(1,Math.floor(spent()/60000));halt();clear();deadline=0;e.xpBonus=m>=30?20:m>=20?10:0;complete(e,{m},'Тишина: '+m+' мин.'+(m>=20?' Бонус за длинную тишину!':' Завтра попробуй на 5 минут дольше.'))};
+ const tick=()=>{if(finished)return;if(deadline&&remaining()===0){left=0;deadline=0;halt();persist();draw();signal();if(!document.hidden)finish();return}draw();if(!deadline&&left===0&&!document.hidden)finish()};
+ const arm=()=>{halt();iv=setInterval(tick,250)};
+ const toggle=()=>{if(finished)return;unlock();if(deadline){left=remaining();deadline=0;halt()}else if(left>0){deadline=Date.now()+left;EXC.dirty=true;arm()}else{finish();return}persist();tick()};
+ c.onclick=()=>{if(!deadline)toggle()};btn.onclick=toggle;
+ seg.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(deadline||spent()>0)return;min=[10,20,30][i];left=min*60000;persist();draw()});
+ reset.onclick=()=>{halt();deadline=0;left=min*60000;clear();draw();EXC.dirty=false};
+ fin.onclick=finish;
+ const wake=()=>tick();
+ // go('ex') runs stopTimers immediately after rendering; register only after navigation.
+ queueMicrotask(()=>{if(cur!=='ex'||EXC?.e!==e||!B.contains(c))return;document.addEventListener('visibilitychange',wake);window.addEventListener('pageshow',wake);window.addEventListener('focus',wake);timerCleanup.push(()=>{halt();document.removeEventListener('visibilitychange',wake);window.removeEventListener('pageshow',wake);window.removeEventListener('focus',wake);if(audio)audio.close().catch(()=>{})});if(deadline)arm();tick()});
+ draw();
 }
 
 /* ---------- complete ---------- */
