@@ -220,7 +220,7 @@ textarea:focus,input:focus{outline:3px solid var(--y);outline-offset:1px}
 <div class="card" style="background:var(--y)"><h2 style="font-size:24px">Качаем креатив, как мышцы</h2><p style="margin-top:8px;font-size:15px">Каждый день короткая тренировка: таймеры, задачки, поля для идей. Мышцы растут, банк идей пополняется, в конце видно рост в цифрах.</p></div>
 <h3 style="font-size:17px">Какую мышцу качаем первой?</h3>
 <p class="muted" id="obHint" style="margin-top:-6px;font-weight:700"></p>
-<div class="ob" id="obList"></div>
+<div class="card"><label for="obProfile" class="k">Для чего качаешь креатив?</label><select class="tin" id="obProfile" style="width:100%;margin-top:8px"><option value="video">Контент и видео</option><option value="business">Бизнес и маркетинг</option><option value="creative">Творчество</option><option value="general">Для себя</option></select></div><div class="ob" id="obList"></div>
 <a class="btn light" id="toTest" href="test.html">Не знаю — пройти тест «Твоя слабая мышца»</a>
 <button class="btn dark" id="obGo" disabled>Погнали →</button>
 </section>
@@ -275,7 +275,7 @@ textarea:focus,input:focus{outline:3px solid var(--y);outline-offset:1px}
 <div class="row2"><button class="btn sm" id="copyW">Скопировать слово</button><a class="btn sm light" href="https://t.me/a_shto_dalshe" target="_blank" rel="noopener">Канал</a></div>
 </div>
 <button class="btn sm light" id="shareBot">Позвать друга в тренажёр</button>
-<button class="btn sm light" id="chMus">Сменить главную мышцу</button>
+<button class="btn sm light" id="chMus">Сменить главную мышцу / направление</button>
 <button class="back" id="reset" style="align-self:center;color:var(--mut);text-decoration:underline">Сбросить весь прогресс</button>
 <p class="muted" style="text-align:center;font-size:12px">Упражнения по книгам Намаконова, Рубина, Альтшуллера, Микалко, де Боно, Линча, Чиксентмихайи, Клеона. Прогресс хранится на этом устройстве.<br>Николай Леммер · @nikolay_lemmer</p>
 </section>
@@ -395,6 +395,7 @@ const EX=[
   f:[['Тренировка 1','Когда и что'],['Тренировка 2',''],['Событие с близкими 1',''],['Событие с близкими 2','']]}
 ];
 const GUIDES={"bank":["Замечать идеи в обычной жизни.","Запиши три зацепки за день, по одной в поле. Не оценивай.","Фраза «нет времени» → хук про быстрый монтаж.","Три зацепки."],"senses":["Тренировать наблюдательность.","Выбери категорию и запиши десять деталей вокруг.","Скрип двери, гул трамвая, шорох пакета.","Десять наблюдений."],"socks":["Ломать привычные шаблоны.","Назови привычку в контенте, предложи три замены и выбери бытовой эксперимент.","Вместо приветствия — вопрос, действие или крупный план.","Три альтернативы."],"great":["Понимать, почему сильные работы удерживают внимание.","Выбери чужую работу, ответь на вопросы и выдели приём для себя.","Разбитая чашка в первом кадре вызывает вопрос: что случилось?","Один применимый приём."],"alarm":["Найти условия для появления идей.","Выбери место и задачу. Проведи там время без ленты, запиши мысли.","В кафе придумал три начала ролика о страхе камеры.","Место, задача, заметки."],"circle":["Переносить решения между профессиями.","Поговори с человеком другой профессии, узнай его способ решения задачи и перенеси в контент.","Повар готовит ингредиенты заранее → заранее собираю реквизит.","Один перенесённый приём."],"clip":["Развивать беглость мышления.","Запусти таймер и перечисляй необычные применения скрепки. Стремись к 30.","Крючок, держатель записки, мини-антенна.","Список вариантов."],"quota":["Выходить за пределы очевидных идей.","Введи тему, запусти таймер, запиши 20 разных хуков или подач. Оцени после.","Тема света: «Одна лампа против трёх».","20 вариантов."],"cliche":["Избегать шаблонных образов.","Опиши весну десятью способами без запрещённых слов. Затем примени приём к своей теме.","Весна — первые открытые окна в автобусе.","Десять образов."],"what":["Менять угол зрения.","Введи тему и ответь на каждый вопрос отдельной идеей.","Страх камеры без слов: герой прячется за предметами.","Пять подач."],"lynch":["Развивать фрагмент в историю.","Выбери образ, звук или фразу. Ответь на вопросы о месте, герое, событиях и звуке.","Будильник → герой просыпается в студии, где всё готово.","Заготовка истории."],"contra":["Разрешать конфликт требований.","Запиши два противоположных требования и попробуй разделить их по времени, месту или условию.","Короткий, но глубокий ролик: тезис в начале, детали в продолжении.","Способ разрешить конфликт."],"ikr":["Искать простые решения через идеальный результат. ИКР — идеальный конечный результат, приём ТРИЗ (теории решения изобретательских задач).","Выбери тему. Напиши пять разных желаемых эффектов ролика. Выбери один и придумай, как приблизиться к нему сегодня. Затем преврати ограничение в преимущество.","Ролик сам объясняет свет без слов → показываю два кадра рядом. Нет лампы → естественный свет становится стилем.","Пять желаний, одно действие, одно полезное ограничение."],"animal":["Развивать воображение.","Выбери животное, измени его размер, движение, среду, питание и отношения с людьми. Дай название.","Карманный слон питается снами и предупреждает о дожде.","Новое существо."],"people":["Находить причины потери внимания.","Выбери ролик, укажи предполагаемый момент ухода зрителя, объясни причину и предложи изменение.","На пятой секунде повторяю вступление → показываю результат.","Одна правка удержания."],"deck":["Соединять несвязанные элементы.","Добавь тему, вытяни три карты, выбери идею, сценарий или съёмку и запиши результат.","Страх камеры + наоборот + без слов → камера прячется от человека.","Идея, сценарий или ролик."],"dogma":["Использовать ограничения для творчества.","Выбери три правила, снимай по ним неделю, запиши результат и вывод.","Один кадр, без музыки, естественный свет → портреты у окна.","Три правила и вывод."],"muza":["Нестандартно применять ресурсы.","Добавь ресурс, прокрути барабан и соедини ограничение, ресурс и этап ролика. Выбери формат результата.","Без бюджета + чайник + хук → пар открывает кадр с вопросом.","Идея, сценарий или ролик."],"triz":["Практиковать приёмы решения творческих задач.","Прочитай ситуацию, выбери ответ и изучи объяснение.","Если требования конфликтуют, попробуй разделить их по времени.","Пять ответов с объяснениями."],"coin":["Замечать собственные предпочтения.","Запиши две идеи, подбрось монету, отметь свою реакцию.","Выпала А, но я расстроился → мне ближе Б.","Выбранная идея."],"edit":["Выделять главную мысль.","Вставь сценарий, сократи до 60, 30 и 15 секунд, затем отметь, что необходимо вернуть.","Вместо вступления: «Повернись к окну — сравни свет».","Короткий сценарий."],"hats":["Оценивать идею с разных сторон.","Введи идею, ответь последовательно на семь вопросов, разделяя эмоции, критику и решения.","Без слов: плюс — визуально понятно, минус — неясен призыв, решение — финальный текст.","Разбор и следующий шаг."],"rate":["Развивать критерий качества.","Выбери пять чужих роликов, оцени каждый по шкале и объясни балл.","7 баллов: захотелось повторить показанный приём.","Пять оценок."],"silence":["Тренировать внимание без постоянных стимулов.","Выбери время, запусти таймер, отложи телефон и спокойно наблюдай мысли.","Появилась мысль о работе — заметил и отпустил.","Время без отвлечений."],"stop":["Отделять проблему от суеты.","Запусти пять минут, сформулируй проблему, конфликт требований и наблюдение.","Хочу снять быстро, но долго выставляю свет → нужен постоянный угол.","Чёткая задача."],"shore":["Менять перспективу.","Запиши задачу, переключись на прогулку без контента, вернись и запиши мысли.","Не получается хук → после прогулки придумал начать с ошибки.","Заметки после переключения."],"body":["Проверять связь режима и продуктивности.","Запланируй два занятия движением и две активности с близкими.","Вторник — прогулка, четверг — зал; пятница — ужин с другом, воскресенье — встреча.","Четыре пункта плана."]};
+const OBJECTS='Скрепка|Ручка|Карандаш|Ластик|Линейка|Ножницы|Скотч|Лист бумаги|Конверт|Степлер|Точилка|Резинка|Носок|Вешалка|Зубная щётка|Полотенце|Губка|Прищепка|Пуговица|Расчёска|Шнурок|Зонт|Пакет|Коробок спичек|Ложка|Вилка|Кружка|Дуршлаг|Кастрюля|Крышка|Чайный пакетик|Зубочистка|Тарелка|Салфетка|Скалка|Сито|Кирпич|Камень|Верёвка|Воздушный шарик|Картонная коробка|Пластиковая бутылка|Газета|Пробка|Ключ|Монета|Теннисный мяч|Деревянная палочка|Пластиковая карта|Перчатка|Подушка|Кусок ткани|Банка|Кубик льда|Кисточка|Пакет молока|Фонарик|Катушка ниток|Ложка для обуви|Пробка от бутылки'.split('|');
 const EXM={};EX.forEach(e=>EXM[e.id]=e);
 
 /* ---------- telegram ---------- */
@@ -452,9 +453,9 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go=
 /* ---------- onboarding ---------- */
 let obSel=null;
 function testRes(){try{const r=JSON.parse(localStorage.getItem('cm_test'));return r&&MUS[r.weak]?r:null}catch(e){return null}}
-function renderOb(){const l=$('obList');l.innerHTML='';const tr=testRes();if(tr&&!obSel){obSel=tr.weak;$('obGo').disabled=false}
+function renderOb(){$('obProfile').value=S.profile||'video';const l=$('obList');l.innerHTML='';const tr=testRes();if(tr&&!obSel){obSel=tr.weak;$('obGo').disabled=false}
  const hint=$('obHint');if(hint)hint.textContent=tr?'По тесту твоя слабая мышца — '+MUS[tr.weak].name.toLowerCase()+'. Её и отметил.':'';ORDER.forEach(k=>{const b=document.createElement('button');b.className='obm'+(obSel===k?' sel':'');b.innerHTML='<img src="s/'+MUS[k].st+'.webp" alt=""><div><b>'+MUS[k].name+'</b><p>'+MUS[k].d+'</p></div>';b.onclick=()=>{obSel=k;buzz();renderOb();$('obGo').disabled=false};l.appendChild(b)})}
-$('obGo').onclick=()=>{S.focus=obSel;save();track('focus',{focus:obSel});pop('A15');go('home')};
+$('obProfile').onchange=()=>{S.profile=$('obProfile').value;save()};$('obGo').onclick=()=>{S.profile=$('obProfile').value;S.focus=obSel;save();track('focus',{focus:obSel});pop('A15');go('home')};
 $('chMus').onclick=()=>{obSel=S.focus;renderOb();$('obGo').disabled=!obSel;go('ob')};
 
 /* ---------- home ---------- */
@@ -498,17 +499,40 @@ let timerCleanup=[];
 function stopTimers(){timers.forEach(clearInterval);timers=[];timerCleanup.splice(0).forEach(fn=>fn())}
 let leaveArm=0;
 $('exBack').onclick=()=>{if(EXC&&EXC.dirty&&Date.now()-leaveArm>2500){leaveArm=Date.now();toast('Нажми ещё раз — ответы не сохранятся');return}leaveArm=0;go(EXC&&EXC.from==='mus'?'mus-'+EXC.e.m:'home')};
+function contextExercise(base){
+ const e={...base};const universal=(S.profile||'video')!=='video';
+ if(e.id==='clip'){e.how='Придумывай необычные применения выбранного предмета, не оценивая ответы. Скрепка — классический первый замер.';e.guide=['Развивать беглость мышления.','Выбери предмет и цель. Запускай таймер и добавляй варианты по одному.','Карандаш: закладка, указка, опора для растения.','Список необычных применений и личный результат.']}
+ if(!universal)return e;
+ const U={
+ bank:['Банк идей: 3 за день','Записывай любые идеи и наблюдения.','Любая мысль может пригодиться.','Например, новый способ организовать рабочее место.'],
+ what:['Пять «что если»','Возьми любую задачу и придумай пять новых подходов.','Менять перспективу.','Как организовать встречу без привычного формата?'],
+ ikr:['Идеально, если задача решается сама…','Опиши пять желаемых эффектов, выбери один и найди конкретное решение с доступными ресурсами.','Искать идеальный конечный результат (ИКР), затем приблизиться к нему.','Вещи сами оказываются на месте → храню их там, где использую.'],
+ dogma:['Мини-«Догма»','Выбери привычную задачу и три ограничения. Попробуй решать её по ним неделю.','Использовать ограничения для творчества.','Организовать работу без новых покупок и приложений.'],
+ deck:['Своя креатив-колода','Вытяни три карты и придумай идею или план решения.','Соединять несвязанные элементы.','Рабочая встреча + наоборот + 10 минут → обсуждение начинается с решения.'],
+ muza:['МУЗа: ещё большая нелепость','Соедини ограничение, доступный ресурс и этап задачи.','Находить неожиданные применения ресурсов.','Без бюджета + коробка + начало → прототип из картона.'],
+ edit:['Безжалостная редактура','Возьми текст, объяснение или выступление и сократи его до 60, 30 и 15 секунд чтения.','Выделять главную мысль.','Длинную инструкцию заменить тремя понятными действиями.'],
+ people:['Маленькие человечки','Представь людей, использующих твоё решение. Найди момент, когда им становится непонятно или неудобно.','Улучшать решение с позиции другого человека.','В инструкции непонятен второй шаг → добавляю пример.'],
+ rate:['Шкала «7+»: 5 чужих работ','Выбери пять чужих работ, продуктов или решений и оцени их по шкале.','Развивать критерии качества.','7 баллов: решение вдохновляет применить новый подход.']
+ };
+ const u=U[e.id];if(u){e.t=u[0];e.how=u[1];e.guide=[u[2],u[1],u[3],'Конкретные ответы и выводы.']}
+ const adapt=x=>typeof x==='string'?x.replace(/роликов/g,'работ').replace(/ролика/g,'задачи').replace(/ролик/g,'решение').replace(/контенте/g,'работе').replace(/контент/g,'свою деятельность').replace(/сценарий/g,'текст или план').replace(/хук/g,'начало').replace(/снимаю в гараже/g,'работаю с тем, что есть').replace(/съёмку/g,'реализацию'):x;
+ if(e.f)e.f=e.f.map(a=>a.map(adapt));if(e.topic)e.topic=adapt(e.topic);if(e.ph)e.ph=adapt(e.ph);
+ if(e.id==='ikr'){e.topic='Задача, над которой работаешь';e.f=Array.from({length:5},(_,i)=>[(i+1)+'. Идеально, если…',['нужная вещь всегда под рукой','люди понимают инструкцию сразу','задача занимает меньше времени','не нужны дополнительные покупки','результат легко повторить'][i]]).concat([['6. Как приблизиться к одному результату сегодня?','Перенесу нужный инструмент ближе к месту работы'],['7. Как использовать ограничение?','Нет бюджета → использую имеющиеся материалы']])}
+ if(e.id==='deck')e.cols=[['Тема','edit',['Работа','Обучение','Общение','Дом','Новый проект']],['Приём','',['Наоборот','Другой контекст','Другой герой','Убрать лишнее','Объединить']],['Ограничение','',['Без бюджета','10 минут','Один инструмент','Без интернета','Только имеющиеся ресурсы']]];
+ if(e.id==='muza')e.cols=[['Ограничение','',['Нет бюджета','10 минут','Одно место','Без интернета']],['Ресурс','edit',['Бумага','Коробка','Телефон','Друг','Карандаш']],['Этап задачи','',['Начало','Проблема','Решение','Финал']]];
+ e.universal=true;return e;
+}
 function openEx(id){
- const e=EXM[id];EXC={e,dirty:false,from:cur};
+ const e=contextExercise(EXM[id]);EXC={e,dirty:false,from:cur};
  $('exK').textContent=MUS[e.m].name+' · № '+e.n+' · '+e.time;$('exT').textContent=e.t;$('exS').innerHTML='';$('exI').src='s/'+e.st+'.webp';
  const B=$('exBody');B.innerHTML='';
- const g=GUIDES[e.id];
+ const g=e.guide||GUIDES[e.id];
  const toggle=el('<button type="button" class="exguide-toggle" aria-expanded="false" aria-controls="exercise-guide">В чём суть? <span>↓</span></button>');$('exS').appendChild(toggle);
  const how=el('<div class="card how" id="exercise-guide" hidden style="display:none"></div>');
  const brief=el('<div class="card guide-brief">'+esc(g[1])+'</div>');B.appendChild(brief);B.appendChild(how);
  how.innerHTML=['Зачем это нужно','Как выполнять','Пример выполнения','Что должно получиться'].map((label,i)=>'<div class="guide-part"><b>'+label+'</b>'+esc(g[i])+'</div>').join('')+'<div class="guide-part"><b>О методике</b>'+e.how+'</div>';
  toggle.onclick=()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));how.hidden=!open;how.style.display=open?'block':'none';if(open)how.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})};
- ({list:exList,fields:exFields,quiz:exQuiz,slots:exSlots,dogma:exDogma,coin:exCoin,edit:exEdit,rate:exRate,silence:exSilence})[e.type](e,B);
+ if(id==='bank')exDailyBank(e,B);else ({list:exList,fields:exFields,quiz:exQuiz,slots:exSlots,dogma:exDogma,coin:exCoin,edit:exEdit,rate:exRate,silence:exSilence})[e.type](e,B);
  go('ex');
 }
 function el(h){const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
@@ -523,29 +547,48 @@ function mkTimer(sec,onEnd){
 function topicField(e,B){if(!e.topic)return null;const f=el('<div class="fld"><label>'+esc(e.topic)+'</label><input class="tin" placeholder="Напиши здесь"></div>');B.appendChild(f);const i=f.querySelector('input');i.oninput=()=>EXC.dirty=true;return i}
 function finishBtn(B,label){const b=el('<button class="btn dark">'+(label||'Готово')+'</button>');B.appendChild(b);return b}
 
+function bankCount(){return S.ideas.filter(i=>i.d===today()).length}
+function awardBank(){if(bankCount()>=3&&!doneToday('bank')){S.xp.in+=10;S.days[today()]=true;S.log.push({id:'bank',d:today(),r:{n:3}});pop('B09');toast('3 идеи за день: +10 к мышце «Вход»');return true}return false}
+function exDailyBank(e,B){
+ const cnt=el('<div class="count"><span class="c"></span><div class="bar"><i></i></div><span>Цель: 3</span></div>');B.appendChild(cnt);
+ const ad=el('<div class="adder"><input placeholder="Любая мысль, наблюдение или идея…" enterkeyhint="send"><button aria-label="Сохранить идею">+</button></div>');B.appendChild(ad);
+ const box=el('<div class="items"></div>');B.appendChild(box);
+ const note=el('<p class="muted"></p>');B.appendChild(note);
+ const fin=finishBtn(B,'Выйти — идеи сохранены');const inp=ad.querySelector('input');
+ const draw=()=>{const a=S.ideas.filter(i=>i.d===today());cnt.querySelector('.c').textContent=a.length+' / 3';cnt.querySelector('i').style.width=Math.min(100,a.length/3*100)+'%';box.innerHTML=a.map((x,i)=>'<div class="item"><b>'+(i+1)+'</b><span>'+esc(x.t)+'</span></div>').join('');note.textContent=doneToday('bank')?'Дневная цель выполнена! Можно записывать ещё.':'Каждая идея сохраняется сразу. Возвращайся в любое время сегодня.'};
+ const add=()=>{const v=inp.value.trim();if(!v)return;S.ideas.unshift({t:v,s:e.t,d:today(),star:false});awardBank();save();inp.value='';EXC.dirty=false;buzz();draw()};
+ inp.oninput=()=>EXC.dirty=!!inp.value.trim();ad.querySelector('button').onclick=add;inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}};
+ fin.onclick=()=>{if(inp.value.trim())add();go(EXC.from==='mus'?'mus-'+e.m:'home')};draw();
+}
 function exList(e,B){
  const topic=topicField(e,B);let vName='';
  if(e.variants){const sg=el('<div class="seg" style="grid-template-columns:1fr 1fr">'+e.variants.map((v,i)=>'<button class="'+(i?'':'on')+'">'+esc(v[0])+'</button>').join('')+'</div>');B.appendChild(sg);vName=e.variants[0][0];
   sg.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{sg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');vName=e.variants[i][0];inp.placeholder=e.variants[i][1]})}
  if(e.ban)B.appendChild(el('<div><div class="k" style="margin-bottom:6px">Нельзя использовать</div><div class="ban">'+e.ban.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'));
- let tm=null;if(e.timer){tm=mkTimer(e.timer,()=>toast('Время! Посчитай, сколько вышло'));B.appendChild(tm)}
+ let object='Скрепка',goal=e.target,duration=e.timer,objectCard=null,levelCard=null,locked=false;
+ const used=S.clip.map(x=>x.object||'Скрепка');
+ const pickObject=()=>{let pool=OBJECTS.filter(x=>x!==object&&!used.slice(-8).includes(x));return pool[Math.floor(Math.random()*pool.length)]};
+ if(e.clip){if(used.length)object=pickObject();objectCard=el('<div class="card" style="text-align:center"><div class="k">Предмет тренировки</div><h2 style="margin:8px 0">'+esc(object)+'</h2><button class="btn sm light">Другой предмет ↻</button><p class="muted" style="margin-top:6px"></p></div>');B.appendChild(objectCard);levelCard=el('<div class="seg"><button>10 · 5 мин</button><button>20 · 10 мин</button><button class="on">30 · 10 мин</button></div>');B.appendChild(levelCard)}
+ let tm=null;const makeTimer=()=>{const w=mkTimer(duration,()=>toast('Время! Посчитай, сколько вышло'));if(e.clip){const btn=w.querySelector('button'),old=btn.onclick;btn.onclick=()=>{locked=true;objectCard.querySelector('button').disabled=true;levelCard.querySelectorAll('button').forEach(b=>b.disabled=true);old()}}return w};if(e.timer){tm=makeTimer();B.appendChild(tm)}
  const cnt=el('<div class="count"><span class="c">0</span><div class="bar"><i></i></div><span>'+(e.min>1?'цель '+e.target:'')+'</span></div>');B.appendChild(cnt);
  const ad=el('<div class="adder"><input placeholder="'+esc(e.ph)+'" enterkeyhint="send"><button aria-label="Добавить">+</button></div>');B.appendChild(ad);
  const box=el('<div class="items"></div>');B.appendChild(box);
  let items=[];const inp=ad.querySelector('input');
  const bankCb=e.bank?null:null;
+ const objectDraw=()=>{if(!e.clip)return;objectCard.querySelector('h2').textContent=object;inp.placeholder=object+' — необычное применение…';const prev=S.clip.filter(x=>(x.object||'Скрепка')===object&&(x.seconds||600)===duration);objectCard.querySelector('p').textContent=prev.length?'Лучший результат за '+duration/60+' мин: '+Math.max(...prev.map(x=>x.n)):'Первый замер для предмета и времени';cnt.lastElementChild.textContent='цель '+goal};
+ if(e.clip){objectCard.querySelector('button').onclick=()=>{if(!locked){object=pickObject();objectDraw()}};levelCard.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(locked)return;goal=[10,20,30][i];duration=i===0?300:600;levelCard.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',i===j));const next=makeTimer();tm.replaceWith(next);tm=next;objectDraw();draw()});objectDraw()}
  const fin=finishBtn(B,e.min>1?'Готово':'Закончить и посчитать');
  const draw=()=>{box.innerHTML='';items.forEach((t,i)=>{const r=el('<div class="item"><b>'+(i+1)+'</b><span>'+esc(t)+'</span><button aria-label="Удалить">×</button></div>');r.querySelector('button').onclick=()=>{items.splice(i,1);draw()};box.prepend(r)});
-  cnt.querySelector('.c').textContent=items.length;cnt.querySelector('i').style.width=Math.min(100,items.length/e.target*100)+'%';
+  cnt.querySelector('.c').textContent=items.length;cnt.querySelector('i').style.width=Math.min(100,items.length/goal*100)+'%';
   fin.disabled=items.length<e.min;if(e.min>1&&items.length<e.min)fin.textContent='Ещё '+(e.min-items.length);else fin.textContent=e.clip?'Закончить: '+items.length+' идей':'Готово';};
- const add=()=>{const v=inp.value.trim();if(!v)return;if(tm&&tm.start&&items.length===0)tm.start();items.push(v);inp.value='';EXC.dirty=true;buzz();draw();inp.focus();
-  if(items.length===e.target&&e.min>1){pop('A08');toast('Квота выполнена!')}else if(items.length===10&&e.clip)toast('10! Интересное начинается дальше')};
+ const add=()=>{const v=inp.value.trim();if(!v)return;if(e.clip&&items.some(x=>x.toLowerCase()===v.toLowerCase())){toast('Такой вариант уже есть');return}if(tm&&tm.start&&items.length===0&&!locked)tm.start();items.push(v);inp.value='';EXC.dirty=true;buzz();draw();inp.focus();
+  if(items.length===goal&&(e.min>1||e.clip)){pop('A08');toast('Квота выполнена!')}else if(items.length===10&&e.clip)toast('10! Интересное начинается дальше')};
  ad.querySelector('button').onclick=add;inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}};
  draw();
  fin.onclick=()=>{const tp=topic?topic.value.trim():'';
-  if(e.bank)items.forEach(t=>S.ideas.unshift({t:(tp?tp+' → ':'')+(vName?vName+': ':'')+t,s:e.t,d:today(),star:false}));
-  if(e.clip)S.clip.push({d:today(),n:items.length});
-  complete(e,{n:items.length},e.clip?'Твой результат: '+items.length+' идей за 10 минут. Записал в график беглости.':(e.bank?'Всё сохранено в банк идей.':''))};
+  if(e.bank){items.forEach(t=>S.ideas.unshift({t:(tp?tp+' → ':'')+(vName?vName+': ':'')+t,s:e.t,d:today(),star:false}));awardBank()}
+  if(e.clip)S.clip.push({d:today(),n:items.length,object,seconds:duration,goal});
+  complete(e,{n:items.length,...(e.clip?{object,seconds:duration,goal}:{})},e.clip?object+': '+items.length+' идей. Результат сохранён.':(e.bank?'Всё сохранено в банк идей.':''))};
 }
 function exFields(e,B){
  const topic=topicField(e,B);
@@ -575,9 +618,9 @@ function exSlots(e,B){
   if(ed){const a=el('<div class="adder"><input placeholder="'+esc(e.addPh||'Добавь своё')+'"><button>+</button></div>');lists.appendChild(a);const mi=a.querySelector('input');const add=()=>{const v=mi.value.trim();if(v){ed.items.unshift(v);drawC()}};a.querySelector('button').onclick=add;mi.onkeydown=ev=>{if(ev.key==='Enter')add()}}};drawC();
  const sl=el('<div class="slots">'+cols.map(c=>'<div class="slot"><div class="k">'+esc(c.name)+'</div><b>?</b></div>').join('')+'</div>');B.appendChild(sl);
  const spin=el('<button class="btn">'+(e.id==='deck'?'🃏 Тянуть карты':'🎰 Крутить')+'</button>');B.appendChild(spin);
- const modes=el('<div class="card"><div class="k">Что делаем с этой комбинацией?</div><div class="seg" style="margin-top:8px"><button class="on">Идея</button><button>Сценарий</button><button>Съёмка</button></div><p class="muted" style="margin-top:8px"></p></div>');B.appendChild(modes);
+ const modes=el('<div class="card"><div class="k">Что делаем с этой комбинацией?</div><div class="seg" style="margin-top:8px"><button class="on">Идея</button><button>'+ (e.universal?'План':'Сценарий') +'</button><button>'+ (e.universal?'Практика':'Съёмка') +'</button></div><p class="muted" style="margin-top:8px"></p></div>');B.appendChild(modes);
  const w=el('<div class="fld"><label></label><textarea rows="4"></textarea></div>');B.appendChild(w);const ta=w.querySelector('textarea');
- const formats=[['Идея','Опиши концепцию в 1–3 предложениях','Что получится, если соединить эти три карты?'],['Сценарий','Напиши короткий сценарий','Хук → развитие → финал. Используй все три карты.'],['Съёмка','Придумай и сними короткий ролик','Опиши кадры, затем сними. Запиши, что получилось.']];let mode=0;
+ const formats=e.universal?[['Идея','Опиши концепцию в 1–3 предложениях','Что получится из трёх карт?'],['План','Напиши шаги решения','Начало → действия → результат'],['Практика','Попробуй решение на практике','Что получилось?']]:[['Идея','Опиши концепцию в 1–3 предложениях','Что получится, если соединить эти три карты?'],['Сценарий','Напиши короткий сценарий','Хук → развитие → финал. Используй все три карты.'],['Съёмка','Придумай и сними короткий ролик','Опиши кадры, затем сними. Запиши, что получилось.']];let mode=0;
  const drawMode=()=>{const f=formats[mode];modes.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===mode));modes.querySelector('p').textContent=f[1];w.querySelector('label').textContent=f[0]+' из этой тройки';ta.placeholder=f[2]};
  modes.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{mode=i;drawMode()});ta.oninput=()=>EXC.dirty=true;drawMode();
  const sv=el('<button class="btn sm light">Сохранить идею и ещё раз</button>');B.appendChild(sv);
@@ -590,13 +633,13 @@ function exSlots(e,B){
  fin.onclick=()=>{saved.forEach(x=>S.ideas.unshift({t:x,s:e.t,d:today(),star:false}));complete(e,{n:saved.length},'Идеи сохранены в банк.')};
 }
 function exDogma(e,B){
- const R=['Только телефон','Один план, без склеек','Без музыки','Ролик без слов','Только то, что есть в комнате','15 секунд','Один дубль','Без текста на экране','Только естественный свет'];
+ const R=e.universal?['Без дополнительных расходов','Не больше 10 минут','Без интернета','Только то, что есть под рукой','Непривычным способом','Без одного привычного инструмента','Один шаг за раз','Объяснить без сложных слов']:['Только телефон','Один план, без склеек','Без музыки','Ролик без слов','Только то, что есть в комнате','15 секунд','Один дубль','Без текста на экране','Только естественный свет'];
  const c=el('<div class="card"><div class="k">Выбери 3 правила на неделю</div><div class="chips" style="margin-top:8px"></div></div>');B.appendChild(c);
  const ch=c.querySelector('.chips');let sel=[];
  const draw=()=>{ch.innerHTML='';R.forEach(r=>{const s=el('<button class="opt" style="width:auto;margin:0;padding:8px 12px;border-radius:999px;font-size:13.5px">'+esc(r)+'</button>');if(sel.includes(r))s.classList.add('ok');s.onclick=()=>{if(sel.includes(r))sel=sel.filter(x=>x!==r);else if(sel.length<3)sel.push(r);else{toast('Только три правила');return}EXC.dirty=true;buzz();draw();upd()};ch.appendChild(s)})};
- const f1=el('<div class="fld"><label>Что снял по этим правилам</label><textarea rows="2"></textarea></div>');const f2=el('<div class="fld"><label>Что сработало — оставляю себе</label><textarea rows="2"></textarea></div>');B.appendChild(f1);B.appendChild(f2);
+ const f1=el('<div class="fld"><label>'+(e.universal?'Какую задачу решил по этим правилам':'Что снял по этим правилам')+'</label><textarea rows="2"></textarea></div>');const f2=el('<div class="fld"><label>Что сработало — оставляю себе</label><textarea rows="2"></textarea></div>');B.appendChild(f1);B.appendChild(f2);
  const fin=finishBtn(B);const [a,b]=[f1,f2].map(x=>x.querySelector('textarea'));a.oninput=b.oninput=()=>{EXC.dirty=true;upd()};
- const upd=()=>{const ok=sel.length===3&&a.value.trim();fin.disabled=!ok;fin.textContent=sel.length<3?'Выбери ещё '+(3-sel.length):(a.value.trim()?'Готово':'Напиши, что снял')};draw();upd();
+ const upd=()=>{const ok=sel.length===3&&a.value.trim();fin.disabled=!ok;fin.textContent=sel.length<3?'Выбери ещё '+(3-sel.length):(a.value.trim()?'Готово':(e.universal?'Опиши результат':'Напиши, что снял'))};draw();upd();
  fin.onclick=()=>{S.ideas.unshift({t:'Мини-«Догма» ('+sel.join(', ')+'): '+a.value.trim()+(b.value.trim()?' → оставляю: '+b.value.trim():''),s:e.t,d:today(),star:!!b.value.trim()});complete(e,{rules:sel},'Правила и выводы сохранены в банк.')};
 }
 function exCoin(e,B){
@@ -689,7 +732,7 @@ function renderIdeas(){
   const [sb,db]=r.querySelectorAll('button');sb.onclick=()=>{x.star=!x.star;save();buzz();renderIdeas()};db.onclick=()=>{S.ideas.splice(i,1);save();renderIdeas()};l.appendChild(r)});
 }
 const addIdea=()=>{const v=$('ideaIn').value.trim();if(!v)return;S.ideas.unshift({t:v,s:'Вручную',d:today(),star:false});$('ideaIn').value='';save();buzz();renderIdeas();
- const n=S.ideas.filter(i=>i.d===today()).length;if(n===3&&!doneToday('bank')){S.xp.in+=10;S.days[today()]=true;S.log.push({id:'bank',d:today(),r:{n:3}});save();pop('B09');toast('3 идеи за день: +10 к мышце «Вход»')}};
+ if(awardBank())save()};
 $('ideaAdd').onclick=addIdea;$('ideaIn').onkeydown=e=>{if(e.key==='Enter')addIdea()};
 $('ideaCopy').onclick=()=>copy(S.ideas.map(i=>(i.star?'★ ':'')+i.t).join('\n'),'Идеи скопированы');
 
